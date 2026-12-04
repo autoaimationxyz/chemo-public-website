@@ -35,10 +35,10 @@ node tools/accessibility-check.cjs
 
 The content check requires the PAN/date, banking and auditor facts, validates approved copy, checks unchanged design assets, rejects PDF section/index layouts and literal letter spacing, and verifies links, metadata and reproducible HTML. Browser checks retain the original system-diagram focus/pause, catalogue, mobile, form and enquiry journeys. Do not remove a check simply to make a different design pass.
 
-Stop on any failure. Commit only intended public files, then publish one commit to both branches:
+Stop on any failure. Commit only intended public files, then publish source to main:
 
 ```sh
-git push --atomic origin HEAD:main HEAD:gh-pages
+git push origin HEAD:main
 ```
 
 No force-push or history revert is used. GitHub Actions runs without `--require-private` because it does not have the ignored local file. `tools/private-patterns.txt` has no active bans on the owner-approved PAN/banking/audit content. It remains local and must never be committed.
@@ -47,6 +47,11 @@ No force-push or history revert is used. GitHub Actions runs without `--require-
 
 The existing forms prepare email drafts; visitors must send them in their own email service. Copying has a selectable fallback. WhatsApp opens a prefilled message, and Call appears on mobile. No third-party scripts or automatic sending are added.
 
-`main` is source; `gh-pages` is deployment. Canonicals, robots, sitemap and metadata use the GitHub Pages address. Custom domain and visitor analytics remain undecided. Praneel can recheck the old cached commit URL on 25 November and contact GitHub Support if superseded master-list history remains accessible.
+`main` is source. GitHub Actions publishes only the `_site` allowlist; no source branch is published directly. Canonicals, robots, sitemap and metadata use the GitHub Pages address. Custom domain and visitor analytics remain undecided. Praneel can recheck the old cached commit URL on 25 November and contact GitHub Support if superseded master-list history remains accessible.
 
 The existing `web.schoolerp.org/chemotech-international/` site, unrelated repositories and Google Drive remain untouched.
+## Publishing and a future custom domain
+
+Pages uses GitHub Actions. `tools/publish.py` builds the `_site` artifact from an explicit page/static-asset allowlist. Internal Markdown and tools are excluded. Do not upload the entire repository to a web host. The original design baseline remains enforced; the two owner-requested behaviour/spacing exceptions are recorded by exact hashes in tools/handover-polish.json.
+
+To switch domains later, configure DNS and GitHub Pages, add the approved domain in CNAME and the publishing allowlist, and update SITE_URL in the generator plus robots.txt and sitemap.xml. Rebuild and verify HTTPS, canonical links and redirects. This release does not add a custom domain.

@@ -59,10 +59,12 @@ for path in ROOT.rglob('*'):
 pages=list(ROOT.glob('*.html'))
 # Design is the approved 7ba7c25 layout; content is the final company profile.
 design=load('design-baseline.json')
+polish=load('handover-polish.json')
+assert set(polish)=={'assets/css/contact-actions.css','assets/js/main.js'}
 for relative,expected in design['assets'].items():
     data=(ROOT/relative).read_bytes()
     if Path(relative).suffix in ['.css','.js','.svg','.md','.html']: data=data.replace(b"\r\n",b"\n")
-    assert hashlib.sha256(data).hexdigest()==expected,f'Approved design asset changed: {relative}'
+    assert hashlib.sha256(data).hexdigest()==polish.get(relative,{}).get('sha256',expected),f'Approved design asset changed: {relative}'
 about_text=norm(html.unescape(re.sub(r'<[^>]+>',' ',(ROOT/'about.html').read_text(encoding='utf-8'))))
 solutions_text=norm(html.unescape(re.sub(r'<[^>]+>',' ',(ROOT/'solutions.html').read_text(encoding='utf-8'))))
 copy=company['approved_content']

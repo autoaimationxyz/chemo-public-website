@@ -8,7 +8,7 @@ Content sources (edit these, then re-run):
   tools/solutions.json  solution photos, captions, makes and linked product numbers
   this file             page copy, clients, partners, registrations, contact details
 """
-import hashlib, html, json, os, re, sys
+import hashlib, html, json, os, re, sys, base64
 from urllib.parse import quote as url_quote
 from pathlib import Path
 
@@ -304,6 +304,7 @@ def page(filename, title, description, body, extra_scripts=""):
 <link rel="stylesheet" href="assets/css/modern.css?v={modern_version}">
 <link rel="stylesheet" href="assets/css/immersive.css?v={theme_version}">
 <link rel="stylesheet" href="assets/css/profile.css?v={profile_version}">
+<link rel="stylesheet" href="assets/css/handover.css">
 {contact_stylesheet()}
 </head>
 <body>
@@ -318,6 +319,11 @@ def page(filename, title, description, body, extra_scripts=""):
 </body>
 </html>
 """
+    # Inline scripts are individually hashed; no third-party scripts are allowed.
+    hashes = ["'sha256-" + base64.b64encode(hashlib.sha256(m.encode('utf-8')).digest()).decode() + "'" for m in re.findall(r'<script(?![^>]*src=)[^>]*>([\s\S]*?)</script>', doc)]
+    policy = "default-src 'self'; script-src 'self' " + ' '.join(hashes) + "; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:"
+    doc = doc.replace('<meta name="theme-color"', '<meta http-equiv="Content-Security-Policy" content="' + policy + '">\n<meta name="referrer" content="strict-origin-when-cross-origin">\n<meta name="theme-color"', 1)
+    doc = re.sub(r'(<(?:span|p)[^>]*class="[^"]*(?:tag|eyebrow)[^"]*"[^>]*>)([^<]+)', lambda m: m[1] + (m[2][0] + m[2][1:].lower() if m[2].isupper() else m[2]), doc)
     with open(os.path.join(OUT, filename), "w", encoding="utf-8", newline="\n") as f:
         f.write(doc)
 
@@ -763,8 +769,11 @@ def projects():
 
 {cta("Planning a similar application?", "Discuss your project", "contact.html")}"""
     page("projects.html", "Projects & Clients", "Chemotech project references, clients, locations, capacities and industries served across India, Nepal and Bhutan.", body)
-    legacy = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0;url=projects.html"><title>Company information · Chemotech International</title><script>var h=location.hash;location.replace((h==="#partners"?"solutions.html#partners":h==="#company-details"?"about.html#company-details":"projects.html"+h));</script></head><body><p>Continue to <a href="projects.html">Projects &amp; Clients</a> or <a href="about.html#company-details">company information</a>.</p></body></html>'
-    legacy = legacy.replace("</head>", contact_stylesheet() + "</head>").replace("</body>", contact_actions() + "</body>")
+    legacy = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0;url=projects.html"><title>Company information · Chemotech International</title><script>var h=location.hash;location.replace((h==="#partners"?"solutions.html#partners":h==="#company-details"?"about.html#company-details":"projects.html"+h));</script></head><body><main class="wrap"><h1>Company information</h1><p>Continue to <a href="projects.html">Projects &amp; Clients</a> or <a href="about.html#company-details">company information</a>.</p></main></body></html>'
+    legacy_script = re.search(r'<script>([\s\S]*?)</script>',legacy).group(1)
+    legacy_hash = base64.b64encode(hashlib.sha256(legacy_script.encode()).digest()).decode()
+    legacy = legacy.replace('</head>', '<meta name="referrer" content="strict-origin-when-cross-origin"><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'sha256-' + legacy_hash + '\'; style-src \'self\'; img-src \'self\' data:; object-src \'none\'; base-uri \'self\'">' + '</head>')
+    legacy = legacy.replace("</head>", '<link rel="canonical" href="'+SITE_URL+'projects.html"><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/profile.css">'+contact_stylesheet() + "</head>").replace("</body>", contact_actions() + "</body>")
     Path(OUT, "company-profile.html").write_text(legacy, encoding="utf-8", newline="\n")
 
 
