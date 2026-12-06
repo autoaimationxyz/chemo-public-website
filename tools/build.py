@@ -90,11 +90,8 @@ COMMONS_PHOTOS = {
     2: ('assets/img/products/02-lt-pcc-distribution-panels.jpg', 'LT / PCC & Distribution Panels', 'Representative photo · Kgbo · CC BY-SA 4.0 · Wikimedia Commons'),
     3: ('assets/img/products/03-mcc-motor-control-panels.jpg', 'MCC & Motor Control Panels', 'Representative photo · Wtshymanski · CC BY-SA 3.0 · Wikimedia Commons'),
     4: ('assets/img/products/04-synchronising-amf-panels.jpg', 'Synchronising & AMF Panels', 'Representative photo · Andy Dingley · CC BY-SA 3.0 · Wikimedia Commons'),
-    5: ('assets/img/products/05-apfc-capacitor-panels.jpg', 'APFC & Capacitor Panels', 'Representative photo · Wikimedia Commons contributor · CC BY-SA 3.0 · Wikimedia Commons'),
     6: ('assets/img/products/06-feeder-pillars-street-light-panels.jpg', 'Feeder Pillars & Street-Light Panels', 'Representative photo · Андрей Романенко · CC BY-SA 4.0 · Wikimedia Commons'),
     8: ('assets/img/products/08-compact-unitised-substations.jpg', 'Compact / Unitised Substations', 'Representative photo · AndrewHarvey4 · CC0 · Wikimedia Commons'),
-    11: ('assets/img/products/11-circuit-breakers.jpg', 'Circuit Breakers', 'Representative photo · Balurbala · CC BY-SA 3.0 · Wikimedia Commons'),
-    12: ('assets/img/products/12-earth-leakage-protection.jpg', 'Earth-Leakage Protection', 'Representative photo · Jimbob82 · Public domain · Wikimedia Commons'),
     13: ('assets/img/products/13-distribution-boards.jpg', 'Distribution Boards', 'Representative photo · Dmitry G · CC BY-SA 3.0 · Wikimedia Commons'),
     14: ('assets/img/products/14-isolators-changeover-ats.jpg', 'Isolators, Changeover & ATS', 'Representative photo · StcudorPrewoP · CC BY-SA 3.0 · Wikimedia Commons'),
     15: ('assets/img/products/15-contactors-starters-relays.jpg', 'Contactors, Starters & Relays', 'Representative photo · Kae · CC BY-SA 3.0 · Wikimedia Commons'),
@@ -103,21 +100,15 @@ COMMONS_PHOTOS = {
     18: ('assets/img/products/18-wires-special-cables.jpg', 'Wires & Special Cables', 'Representative photo · Cjp24 · CC BY-SA 4.0 · Wikimedia Commons'),
     19: ('assets/img/products/19-cable-accessories-containment.jpg', 'Cable Accessories & Containment', 'Representative photo · Santeri Viinamäki · CC BY-SA 4.0 · Wikimedia Commons'),
     20: ('assets/img/products/20-wiring-accessories.jpg', 'Wiring Accessories', 'Representative photo · Santeri Viinamäki · CC BY-SA 4.0 · Wikimedia Commons'),
-    21: ('assets/img/products/21-indoor-industrial-led-lighting.jpg', 'Indoor & Industrial LED Lighting', 'Representative photo · Flametechcontrolgear · CC0 · Wikimedia Commons'),
     22: ('assets/img/products/22-street-area-solar-lighting.jpg', 'Street, Area & Solar Lighting', 'Representative photo · Jacek Halicki · CC BY-SA 4.0 · Wikimedia Commons'),
     23: ('assets/img/products/23-fans.jpg', 'Fans', 'Representative photo · Muthukumaran Esakkiappan · CC BY-SA 4.0 · Wikimedia Commons'),
     24: ('assets/img/products/24-earthing-lightning-protection.jpg', 'Earthing & Lightning Protection', 'Representative photo · Wikimedia Commons contributor · CC BY-SA 3.0 · Wikimedia Commons'),
-    25: ('assets/img/products/25-fire-detection-alarm.jpg', 'Fire Detection & Alarm', 'Representative photo · Wikimedia Commons contributor · CC BY-SA 4.0 · Wikimedia Commons'),
     26: ('assets/img/products/26-public-address-sound-systems.jpg', 'Public Address & Sound Systems', 'Representative photo · Misternomer · CC BY 3.0 · Wikimedia Commons'),
-    30: ('assets/img/products/30-harmonic-filters-pf-correction.jpg', 'Harmonic Filters & PF Correction', 'Representative photo · Holger Urban · CC BY-SA 4.0 · Wikimedia Commons'),
-    31: ('assets/img/products/31-energy-management-system.jpg', 'Energy Management System', 'Representative photo · Rasik Tirodkar · CC BY-SA 4.0 · Wikimedia Commons'),
     34: ('assets/img/products/34-electrical-motors-actuators.jpg', 'Electrical Motors & Actuators', 'Representative photo · ZngZng · CC BY-SA 3.0 · Wikimedia Commons'),
     45: ('assets/img/products/45-process-chemicals-lubrication.jpg', 'Process Chemicals & Lubrication', 'Representative photo · LaurelBloch · CC BY-SA 4.0 · Wikimedia Commons'),
     48: ('assets/img/products/48-lifts.jpg', 'Lifts', 'Representative photo · P1898 · CC BY 4.0 · Wikimedia Commons'),
-    49: ('assets/img/products/49-air-conditioning-ventilation.jpg', 'Air-Conditioning & Ventilation', 'Representative photo · Dinkun Chen · CC BY-SA 4.0 · Wikimedia Commons'),
     52: ('assets/img/products/52-structured-cabling-networking-lan.jpg', 'Structured Cabling & Networking (LAN)', 'Representative photo · Dsimic · CC BY-SA 4.0 · Wikimedia Commons'),
     53: ('assets/img/products/53-cctv-security.jpg', 'CCTV & Security', 'Representative photo · MichalPL · CC BY-SA 4.0 · Wikimedia Commons'),
-    54: ('assets/img/products/54-it-communication.jpg', 'IT & Communication', 'Representative photo · -stk · CC BY-SA 4.0 · Wikimedia Commons'),
     55: ('assets/img/products/55-electrical-installation-contracting.jpg', 'Electrical Installation & Contracting', 'Representative photo · Team Massachusetts 4D Home · CC BY 2.0 · Wikimedia Commons'),
     56: ('assets/img/products/56-testing-commissioning-o-m-amc.jpg', 'Testing, Commissioning, O&M & AMC', 'Representative photo · MTA Capital Construction Mega Projects · CC BY 2.0 · Wikimedia Commons'),
 }
@@ -187,6 +178,20 @@ def sol(slug):
     return next(s for s in SOLUTIONS if s["img"].endswith("/" + slug + ".jpg"))
 
 
+def picture(src, alt, width, height, lazy=True, cls=""):
+    """<img> wrapped in <picture> with a smaller WebP copy when one exists beside the original."""
+    webp = re.sub(r"\.(?:jpe?g|png)$", ".webp", src)
+    lazy_attr = ' loading="lazy" decoding="async"' if lazy else ""
+    cls_attr = f' class="{cls}"' if cls else ""
+    img = f'<img src="{E(src)}" alt="{E(alt)}" width="{width}" height="{height}"{lazy_attr}{cls_attr}>'
+    if webp != src and Path(HERE, "..", webp).is_file():
+        return f'<picture><source srcset="{E(webp)}" type="image/webp">{img}</picture>'
+    return img
+
+
+LOGO = "assets/img/chemotech-logo-header.png"
+
+
 # --------------------------------------------------------------------------
 # Layout
 # --------------------------------------------------------------------------
@@ -212,7 +217,7 @@ def header(active):
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Chemotech International, home">
-      <img src="assets/img/chemotech-logo.png" width="1820" height="300" alt="Chemotech International – a Clean and Conditioning Company">
+      {picture(LOGO, "Chemotech International – a Clean and Conditioning Company", 600, 51, lazy=False)}
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
@@ -230,7 +235,7 @@ def footer():
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="logo-tile"><img src="assets/img/chemotech-logo.png" width="1820" height="300" alt="Chemotech International" loading="lazy"></div>
+        <div class="logo-tile">{picture(LOGO, "Chemotech International", 600, 51)}</div>
         <p class="tagline">…a Clean and Conditioning company</p>
         <p>Integrated electrical, power, automation, water, process, building and ICT solutions for industry and government projects since 2014–15.</p>
       </div>
@@ -272,8 +277,34 @@ def contact_stylesheet():
     return f'<link rel="stylesheet" href="assets/css/contact-actions.css?v={version}">'
 
 
-def page(filename, title, description, body, extra_scripts=""):
-    full_title = "Chemotech International" if filename == "index.html" else f"{title} · Chemotech International"
+OFFICES = [
+    ("patna", "Chemotech International – Head Office, Patna", "Pratiksha Bhawan, Maurya Vihar Colony, Near Bihar Urology Centre, Transport Nagar", "Patna", "Bihar", "800026", COMPANY["gst"]["Bihar"]),
+    ("delhi", "Chemotech International – Branch Office, Delhi", "Maya Garden, Ground Floor, Kh. No. 44/18 & 44/19, Gate No. 02, Inderprastha (IP) Colony, Block-C, Village Burari", "North Delhi", "Delhi", "110084", COMPANY["gst"]["Delhi"]),
+]
+
+
+def structured_data(local=False):
+    org = {"@type": "Organization", "@id": SITE_URL + "#organization", "name": "Chemotech International",
+           "alternateName": "Chemotech International – a Clean and Conditioning Company", "url": SITE_URL,
+           "logo": SITE_URL + LOGO, "image": SITE_URL + "assets/img/og-share.jpg", "email": INBOX,
+           "telephone": COMPANY["contacts"]["general_phones"][0], "foundingDate": "2014",
+           "areaServed": [{"@type": "Country", "name": c} for c in COMPANY["countries"]],
+           "knowsAbout": ["Electrical contracting", "Power distribution", "DG sets and UPS", "Industrial automation", "Water and wastewater treatment", "Building and ICT systems"]}
+    graph = [org]
+    if local:
+        for key, name, street, city, region, pin, gstin in OFFICES:
+            graph.append({"@type": "ElectricalContractor", "@id": SITE_URL + "contact.html#office-" + key, "name": name,
+                          "parentOrganization": {"@id": SITE_URL + "#organization"}, "url": SITE_URL + "contact.html#office-" + key,
+                          "image": SITE_URL + "assets/img/og-share.jpg", "email": INBOX,
+                          "telephone": COMPANY["contacts"]["general_phones"][0], "taxID": gstin,
+                          "address": {"@type": "PostalAddress", "streetAddress": street, "addressLocality": city,
+                                      "addressRegion": region, "postalCode": pin, "addressCountry": "IN"},
+                          "areaServed": [{"@type": "Country", "name": c} for c in COMPANY["countries"]]})
+    return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+
+
+def page(filename, title, description, body, extra_scripts="", seo_title=None, noindex=False):
+    full_title = seo_title or f"{title} · Chemotech International"
     with open(os.path.join(HERE, "../assets/css/immersive.css"), "rb") as theme:
         theme_version = hashlib.sha256(theme.read().replace(b"\r\n", b"\n")).hexdigest()[:12]
     with open(os.path.join(HERE, "../assets/css/profile.css"), "rb") as profile_theme:
@@ -281,30 +312,39 @@ def page(filename, title, description, body, extra_scripts=""):
     base_version = hashlib.sha256(Path(HERE, "../assets/css/style.css").read_text(encoding="utf-8").encode("utf-8")).hexdigest()[:12]
     modern_version = hashlib.sha256(Path(HERE, "../assets/css/modern.css").read_text(encoding="utf-8").encode("utf-8")).hexdigest()[:12]
     main_version = hashlib.sha256(Path(HERE, "../assets/js/main.js").read_text(encoding="utf-8").encode("utf-8")).hexdigest()[:12]
-    schema = json.dumps({"@context":"https://schema.org", "@type":"Organization", "name":"Chemotech International", "url":SITE_URL, "logo":SITE_URL+"assets/img/chemotech-logo.png", "email":INBOX, "telephone":COMPANY["contacts"]["general_phones"], "areaServed":COMPANY["countries"]}).replace("</", "<\\/")
+    schema = structured_data(local=filename in ("index.html", "contact.html"))
     doc = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{full_title}</title>
+{f'<base href="{SITE_URL}">' if noindex else ''}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{E(full_title)}</title>
 <meta name="description" content="{E(description)}">
+<meta name="robots" content="{'noindex, follow' if noindex else 'index, follow, max-image-preview:large'}">
 <meta name="theme-color" content="#00008B">
 <script type="application/ld+json">{schema}</script>
-<meta property="og:title" content="{full_title}">
-<meta property="og:description" content="{E(description)}">
-<link rel="canonical" href="{SITE_URL}{filename}">
-<meta property="og:url" content="{SITE_URL}{filename}">
-<meta property="og:site_name" content="Chemotech International">
-<meta name="twitter:card" content="summary">
+<link rel="canonical" href="{SITE_URL}{'' if filename == 'index.html' else filename}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{SITE_URL}assets/img/chemotech-logo.png">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Chemotech International">
+<meta property="og:title" content="{E(full_title)}">
+<meta property="og:description" content="{E(description)}">
+<meta property="og:url" content="{SITE_URL}{'' if filename == 'index.html' else filename}">
+<meta property="og:image" content="{SITE_URL}assets/img/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Chemotech International – electrical, automation, water and building engineering, Patna and Delhi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(full_title)}">
+<meta name="twitter:description" content="{E(description)}">
+<meta name="twitter:image" content="{SITE_URL}assets/img/og-share.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="{LOGO.replace('.png', '.webp')}" type="image/webp">
 <link rel="stylesheet" href="assets/css/style.css?v={base_version}">
 <link rel="stylesheet" href="assets/css/modern.css?v={modern_version}">
 <link rel="stylesheet" href="assets/css/immersive.css?v={theme_version}">
 <link rel="stylesheet" href="assets/css/profile.css?v={profile_version}">
-<link rel="stylesheet" href="assets/css/handover.css">
 {contact_stylesheet()}
 </head>
 <body>
@@ -360,32 +400,36 @@ def industries_list():
     return "".join(f'<li{" class=\"is-key\"" if "Government" in n else ""}><span class="list-number" aria-hidden="true">{i:02d}</span><span class="list-copy">{E(n)}</span></li>' for i, n in enumerate(INDUSTRIES, 1))
 
 
+def shared_contacts():
+    phones = "".join(f'<li><a href="tel:{a}">{b}</a></li>' for a, b in PHONES_GENERAL)
+    emails = []
+    for office in ("patna", "delhi"):
+        for email in COMPANY["contacts"]["offices"][office]["emails"]:
+            if email not in emails:
+                emails.append(email)
+    email_html = "".join(f'<li><a href="mailto:{E(e)}">{E(e).replace("@", "<wbr>@")}</a></li>' for e in emails)
+    return f"""<div class="contact-shared" id="phone-email">
+      <div class="contact-shared__intro"><span class="tag">Both offices</span><h2>Phone &amp; email</h2><p>One team handles enquiries for Patna and Delhi. Call, WhatsApp or email any of the contacts below.</p></div>
+      <div class="contact-shared__group"><h3>Phone</h3><ul class="contact-methods">{phones}</ul></div>
+      <div class="contact-shared__group"><h3>Email</h3><ul class="contact-methods">{email_html}</ul></div>
+    </div>"""
+
+
 def office_cards():
-    pp = '<ul class="contact-methods">' + "".join(f'<li><a href="tel:{a}">{b}</a></li>' for a, b in PHONES_PATNA) + '</ul>'
-    dp = '<ul class="contact-methods">' + "".join(f'<li><a href="tel:{a}">{b}</a></li>' for a, b in PHONES_DELHI) + '</ul>'
-    def email_links(office):
-        return '<ul class="contact-methods">' + ''.join('<li><a href="mailto:' + E(email) + '">' + E(email).replace('@', '<wbr>@') + '</a></li>' for email in COMPANY["contacts"]["offices"][office]["emails"]) + '</ul>'
-    ep, ed = email_links("patna"), email_links("delhi")
     return f"""<div class="offices">
       <article class="office" id="office-patna">
         <span class="tag">Head office · Bihar</span>
         <div class="office-heading">{icon("location")}<h2>Patna</h2></div>
         <address>Pratiksha Bhawan, Maurya Vihar Colony,<br>Near Bihar Urology Centre, Transport Nagar,<br>Patna, Bihar – 800026</address>
-        <dl>
-          <dt>Phone</dt><dd>{pp}</dd>
-          <dt>Email</dt><dd>{ep}</dd>
-        </dl>
-        <div class="gstin"><span class="gstin__label">GSTIN · Bihar</span><span class="gstin__number">10AATFC8340G1ZJ</span></div>
+        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Pratiksha+Bhawan+Maurya+Vihar+Colony+Transport+Nagar+Patna+800026" target="_blank" rel="noopener">Patna office on map {ARROW}</a>
+        <div class="gstin"><span class="gstin__label">GSTIN · Bihar</span><span class="gstin__number">{COMPANY["gst"]["Bihar"]}</span></div>
       </article>
       <article class="office" id="office-delhi">
         <span class="tag">Branch office · Delhi</span>
         <div class="office-heading">{icon("location")}<h2>Delhi</h2></div>
         <address>Maya Garden, Ground Floor, Kh. No. 44/18 &amp; 44/19,<br>Gate No. 02, Inderprastha (IP) Colony, Block-C,<br>Village Burari, North Delhi – 110084</address>
-        <dl>
-          <dt>Phone</dt><dd>{dp}</dd>
-          <dt>Email</dt><dd>{ed}</dd>
-        </dl>
-        <div class="gstin"><span class="gstin__label">GSTIN · Delhi</span><span class="gstin__number">07AATFC8340G1Z6</span></div>
+        <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Inderprastha+Colony+Burari+Delhi+110084" target="_blank" rel="noopener">Delhi office on map {ARROW}</a>
+        <div class="gstin"><span class="gstin__label">GSTIN · Delhi</span><span class="gstin__number">{COMPANY["gst"]["Delhi"]}</span></div>
       </article>
     </div>"""
 
@@ -429,7 +473,7 @@ def featured_products(numbers=(27, 35, 39, 33)):
             continue
         p = next(p for p in PRODUCTS if p["no"] == no)
         im = p["images"][0]
-        cards.append(f'''<a class="feature-card" href="products.html#p-{no}"><div class="feature-card__image"><img src="{im['src']}" alt="{E(im['title'])}" loading="lazy" width="640" height="480"><span>{E(CAT[p['cat']][1])}</span></div><div class="feature-card__copy"><small>{E(label)}</small><h3>{E(p['name'])}</h3><p>{E(p['desc'])}</p><span class="text-link">Explore product scope {ARROW}</span></div></a>''')
+        cards.append(f'''<a class="feature-card" href="products.html#p-{no}"><div class="feature-card__image">{picture(im['src'], im['title'], 640, 480)}<span>{E(CAT[p['cat']][1])}</span></div><div class="feature-card__copy"><small>{E(label)}</small><h3>{E(p['name'])}</h3><p>{E(p['desc'])}</p><span class="text-link">Explore product scope {ARROW}</span></div></a>''')
     return "".join(cards)
 
 
@@ -445,7 +489,7 @@ def ecosystem_band():
 
 def solution_gateways():
     groups = [("pd", "01", "Power that keeps you moving.", "From HT distribution to backup generation. Connect reliable equipment with complete electrical execution.", "silent-dg-set"), ("au", "02", "Intelligence in every process.", "Drives, controls and instrumentation that bring your machines, people and plant together.", "scada-system"), ("wp", "03", "A better flow of resources.", "Water treatment, wastewater, steam and process utilities. Designed around your operating conditions.", "wtp-on-site"), ("bi", "04", "Infrastructure for what’s next.", "Building systems, clean rooms, ICT and security. Connected spaces built for real working environments.", "cold-clean-rooms")]
-    return ''.join(f'''<a class="solution-gateway" href="#cat-{cid}" data-gateway="{cid}"><img src="{sol(slug)['img']}" alt="{E(sol(slug)['title'])}" loading="lazy"><div><span>{num} / {E(CAT[cid][1])}</span><h3>{E(title)}</h3><p>{E(desc)}</p><b>Explore the capability {ARROW_UP_RIGHT}</b></div></a>''' for cid, num, title, desc, slug in groups)
+    return ''.join(f'''<a class="solution-gateway" href="#cat-{cid}" data-gateway="{cid}">{picture(sol(slug)['img'], sol(slug)['title'], 800, 600)}<div><span>{num} / {E(CAT[cid][1])}</span><h3>{E(title)}</h3><p>{E(desc)}</p><b>Explore the capability {ARROW_UP_RIGHT}</b></div></a>''' for cid, num, title, desc, slug in groups)
 
 
 def home():
@@ -502,13 +546,13 @@ def home():
       <div class="stack" style="gap:14px"><span class="tag">Selected systems</span><h2>Solutions in focus.</h2><p>A starting point for your next project. Explore our full portfolio for our product families and main makes.</p></div>
       <a class="text-link" href="products.html">Explore {N_PRODUCTS} product families {ARROW}</a>
     </div>
-    <div class="featured-grid home-featured-grid">{featured_products((27, 39))}</div>
+    <div class="featured-grid home-featured-grid">{featured_products()}</div>
   </div>
 </section>
 
 <section class="section home-delivery">
   <div class="wrap delivery-layout">
-    <figure class="delivery-visual"><img src="assets/img/solutions/wtp-on-site.jpg" alt="Process installation with treatment vessels, piping and electrical controls" loading="lazy" width="1000" height="750"><figcaption><span>CONNECTED EXECUTION</span><b>From individual systems<br>to a coordinated facility.</b></figcaption></figure>
+    <figure class="delivery-visual">{picture("assets/img/solutions/wtp-on-site.jpg", "Process installation with treatment vessels, piping and electrical controls", 900, 675)}<figcaption><span>CONNECTED EXECUTION</span><b>From individual systems<br>to a coordinated facility.</b></figcaption></figure>
     <div class="delivery-copy">
       <span class="tag">How your project takes shape</span>
       <h2>Clarity at every stage.<br>Continuity beyond handover.</h2>
@@ -532,8 +576,8 @@ def home():
 </nav>
 {cta()}"""
     page("index.html", "Home",
-         "Chemotech International: electrical works, DG sets, UPS, VFD / PLC / SCADA automation, water and wastewater treatment, solar, EV charging, building and ICT systems for industry across India, Nepal and Bhutan.",
-         body)
+         "Licensed electrical contractor in Patna and Delhi since 2014–15: panels, DG sets, UPS, PLC / SCADA, water treatment and building systems for India, Nepal and Bhutan.",
+         body, seo_title="Chemotech International | Electrical, Automation & Water Engineering – Patna & Delhi")
 
 
 # --------------------------------------------------------------------------
@@ -596,11 +640,11 @@ def about():
 </section>
 
 <section class="section" id="company-details"><div class="wrap split"><div class="stack"><span class="tag">Company information</span><h2>Established in 2014–15. Based in Patna and Delhi.</h2><p>A partnership firm serving industrial, institutional and government projects across India, Nepal and Bhutan.</p><a class="text-link" href="certifications.html">Licences &amp; registrations {ARROW}</a></div><dl class="company-facts"><dt>Legal name</dt><dd>Chemotech International</dd><dt>Company type</dt><dd>Partnership</dd><dt>Partners</dt><dd>Tapan Kumar Jha · Shailendra Kumar Jha</dd><dt>PAN No.</dt><dd>{E(COMPANY["pan"]["number"])} ({E(COMPANY["pan"]["note"])})</dd></dl></div></section>
-<section class="section" id="banking-audit"><div class="wrap split"><div class="stack"><span class="tag">Company information</span><h2>Banking &amp; Audit</h2></div><dl class="company-facts">{"".join('<dt>Bank</dt><dd>'+E(bank['name'])+'</dd><dt>A/c No.</dt><dd class="mono">'+E(bank['account'])+'</dd><dt>IFSC</dt><dd class="mono">'+E(bank['ifsc'])+'</dd>' for bank in COMPANY['banking_audit']['banks'])}<dt>Auditor</dt><dd>{E(COMPANY['banking_audit']['auditor'])}</dd></dl></div></section>
+<section class="section" id="banking-audit"><div class="wrap split"><div class="stack"><span class="tag">Company information</span><h2>Banking &amp; Audit</h2></div><dl class="company-facts">{"".join('<dt>Bank</dt><dd>'+E(bank['name'])+'</dd>' for bank in COMPANY['banking_audit']['banks'])}<dt>Account details</dt><dd>{E(COMPANY['banking_audit']['public_note'])} <a href="contact.html">Contact us</a></dd><dt>Auditor</dt><dd>{E(COMPANY['banking_audit']['auditor'])}</dd></dl></div></section>
 {cta("Meet the team behind your next project.", "Talk to our team", "contact.html")}"""
     page("about.html", "About Us",
-         "About Chemotech International: our story, values, company information and the team behind our electrical, automation, water and building projects.",
-         body)
+         "About Chemotech International, Patna and Delhi: our story, mission, values, key team members, PAN, banking and audit information for vendor onboarding.",
+         body, seo_title="About Chemotech International | Team, Values & Company Details")
 
 
 # --------------------------------------------------------------------------
@@ -617,7 +661,7 @@ def solutions():
     for cid, title, ic, cats, description, equipment, steps in groups:
         photos = [photo for photo in SOLUTIONS if photo["products"] and CAT_BY_NO.get(photo["products"][0]) in cats]
         def photo_card(photo):
-            return f'<a class="application-photo" href="products.html#p-{photo["products"][0]}"><img src="{E(photo["img"])}" alt="{E(photo["title"])}" loading="lazy" width="1000" height="750"><span><b>{E(photo["title"])}</b><small>{E(photo["make"]) if photo["make"] else "Application context"} · View related equipment</small></span></a>'
+            return f'<a class="application-photo" href="products.html#p-{photo["products"][0]}">{picture(photo["img"], photo["title"], 800, 600)}<span><b>{E(photo["title"])}</b><small>{E(photo["make"]) if photo["make"] else "Application context"} · View related equipment</small></span></a>'
         gallery = ''.join(photo_card(photo) for photo in photos[:2])
         more = '<details class="photo-details"><summary>More equipment &amp; application images</summary><div class="application-gallery">' + ''.join(photo_card(photo) for photo in photos[2:]) + '</div></details>' if len(photos)>2 else ''
         links = ''.join(f'<a class="text-link" href="products.html#cat-{cat}">{E(CAT[cat][1])} {ARROW}</a>' for cat in cats)
@@ -631,7 +675,7 @@ def solutions():
 <section class="section section--wash" id="delivery"><div class="wrap"><div class="section-head"><span class="tag">From requirement to service</span><h2>One coordinated delivery process.</h2><p>We agree the responsibilities and deliverables for your project before execution.</p></div><ol class="chain">{"".join(f'<li><div class="chain-head"><small>Step {i}</small>{icon(ic)}</div><b>{E(label)}</b></li>' for i,(ic,label) in enumerate([("automation","Requirement & design"),("electrical","Sourcing & supply"),("service","Installation"),("switch","Testing & commissioning"),("service","Service & AMC")],1))}</ol><details class="oem-details"><summary>How we work &amp; execution approach</summary><div class="prose"><h3>How We Work</h3>{"".join('<h4>'+E(title)+'</h4><p>'+E(text)+'</p>' for title,text in COMPANY['approved_content']['how_we_work'])}<p>Quality-conscious approach</p><p>Safety, Health &amp; Environment conscious</p><h3>Our Execution Approach</h3><p>Engineering, supply, system integration, installation, commissioning, maintenance and after-sales support.</p><ol>{"".join('<li>'+E(text)+'</li>' for text in COMPANY['approved_content']['execution_steps'])}</ol><h3>Why Work With Us</h3><ul>{"".join('<li>'+E(text)+'</li>' for text in COMPANY['approved_content']['why_work_with_us'])}</ul></div></details><h3 class="service-heading">Choose the support your project needs</h3><ul class="service-options">{services}</ul><p class="note">Supply-only, installation, turnkey and service scopes are available by agreement. <a href="certifications.html">View our licences and registrations.</a></p></div></section>
 <section class="section" id="partners"><div class="wrap"><div class="section-head"><span class="tag">Equipment sourcing</span><h2>Established makes. Application-led selection.</h2><p>We work with 40+ OEM partners across our portfolio. Final makes, ratings and model availability are confirmed against your requirements.</p></div><details class="oem-details"><summary>View the full OEM list</summary><ul class="names names--partners">{partners}</ul><p class="more-band">+ 80 more makes <span>across the disciplines we serve</span></p></details></div></section>
 {cta("Let’s define the right scope together.", "Discuss your requirements", "contact.html")}"""
-    page("solutions.html", "Solutions & Services", "Power, automation, water, process and building engineering: equipment selection, supply, installation, commissioning and maintenance from Chemotech International.", body)
+    page("solutions.html", "Solutions & Services", "Power, automation, water, process and building engineering from Chemotech International: equipment selection, supply, installation, commissioning, O&M and AMC.", body, seo_title="Power, Automation, Water & Building Solutions | Chemotech International")
 
 
 def products():
@@ -651,7 +695,7 @@ def products():
         if p["images"]:
             im = p["images"][0]
             badge = f'<span class="count-badge">{len(p["images"])} photos</span>' if len(p["images"]) > 1 else ""
-            media = f'<img src="{im["src"]}" alt="" loading="lazy" width="640" height="480">{badge}'
+            media = picture(im["src"], "", 640, 480) + badge
         else:
             media = f'<div class="equipment-tile"><span class="equipment-no">{p["no"]:02d} / {E(c[1])}</span>{product_illustration(p)}<span class="illustration-caption">Configuration illustration</span></div>'
         cards.append(f"""<article class="pcard c-{p['cat']}" data-no="{p['no']}" id="product-{p['no']}">
@@ -704,8 +748,8 @@ def products():
       <button class="link-btn" type="button" data-reset>Reset filters</button>
       <p id="cat-title-note">Select a product to see its scope and main makes. Detailed options are available on request.</p>
     </div>
-    <p class="catalogue-guidance">Explore specifications and types in each product. Photos illustrate product families; final makes, ratings and model availability are confirmed against your project requirements.</p>
     <div class="pgrid" id="product-grid">{"".join(cards)}</div>
+    <p class="catalogue-guidance">Photos illustrate product families; final makes, ratings and availability are confirmed for your project.</p>
     <div class="catalogue-more"><button class="btn btn--ghost" id="show-more" type="button" aria-controls="product-grid" hidden>Show more products</button><p id="catalogue-progress" aria-live="polite"></p></div>
     <div class="empty-state" id="cat-empty" hidden>
       <b>No products match these filters</b>
@@ -727,8 +771,9 @@ def products():
 <dialog class="pdialog" id="pdialog" aria-label="Product details"></dialog>
 <script type="application/json" id="catalogue-data">{data_json}</script>"""
     page("products.html", "Our Products",
-         f"Chemotech International product catalogue: {N_PRODUCTS} product families with 300+ variants across power distribution, switchgear, cabling, power backup, automation, water & process, building & ICT and services.",
-         body, '<script src="assets/js/catalogue.js?v=' + hashlib.sha256(Path(HERE, "../assets/js/catalogue.js").read_text(encoding="utf-8").encode("utf-8")).hexdigest()[:12] + '"></script>')
+         f"Search {N_PRODUCTS} product families and 300+ variants: HT/LT panels, transformers, DG sets, UPS, cables, VFD, PLC, water treatment plants, CCTV and more, with main makes.",
+         body, '<script src="assets/js/catalogue.js?v=' + hashlib.sha256(Path(HERE, "../assets/js/catalogue.js").read_text(encoding="utf-8").encode("utf-8")).hexdigest()[:12] + '"></script>',
+         seo_title="Product Catalogue: Panels, DG Sets, UPS, Automation & Water | Chemotech")
 
 
 # --------------------------------------------------------------------------
@@ -768,7 +813,7 @@ def projects():
 </section>
 
 {cta("Planning a similar application?", "Discuss your project", "contact.html")}"""
-    page("projects.html", "Projects & Clients", "Chemotech project references, clients, locations, capacities and industries served across India, Nepal and Bhutan.", body)
+    page("projects.html", "Projects & Clients", "Chemotech International project references by application, location and capacity, the government, PSU and industrial clients we serve, and 20+ industry sectors.", body, seo_title="Projects & Clients | Chemotech International")
     legacy = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0;url=projects.html"><title>Company information · Chemotech International</title><script>var h=location.hash;location.replace((h==="#partners"?"solutions.html#partners":h==="#company-details"?"about.html#company-details":"projects.html"+h));</script></head><body><main class="wrap"><h1>Company information</h1><p>Continue to <a href="projects.html">Projects &amp; Clients</a> or <a href="about.html#company-details">company information</a>.</p></main></body></html>'
     legacy_script = re.search(r'<script>([\s\S]*?)</script>',legacy).group(1)
     legacy_hash = base64.b64encode(hashlib.sha256(legacy_script.encode()).digest()).decode()
@@ -843,11 +888,11 @@ def certifications():
       <table class="data">
         <thead><tr><th scope="col">Registration</th><th scope="col">Number</th><th scope="col">Registered on</th></tr></thead>
         <tbody>
-          <tr><th scope="row">GST – Bihar</th><td class="mono">10AATFC8340G1ZJ</td><td>21/06/2024</td></tr>
-          <tr><th scope="row">GST – Delhi</th><td class="mono">07AATFC8340G1Z6</td><td>01/06/2024</td></tr>
-          <tr><th scope="row">PAN</th><td class="mono">{E(COMPANY["pan"]["number"])}</td><td>{E(COMPANY["pan"]["registered_on"])}</td></tr>
-          <tr><th scope="row">Udyam (MSME) – Micro</th><td class="mono">UDYAM-BR-26-0136033</td><td>10/07/2024</td></tr>
-          <tr><th scope="row">Firm Registration – Bihar</th><td class="mono">F2600000083<small>Register No. F000233/2026 · Indian Partnership Act, 1932</small></td><td>21/04/2026</td></tr>
+          <tr><th scope="row">GST – Bihar</th><td class="mono" data-label="Number">10AATFC8340G1ZJ</td><td data-label="Registered on">21/06/2024</td></tr>
+          <tr><th scope="row">GST – Delhi</th><td class="mono" data-label="Number">07AATFC8340G1Z6</td><td data-label="Registered on">01/06/2024</td></tr>
+          <tr><th scope="row">PAN</th><td class="mono" data-label="Number">{E(COMPANY["pan"]["number"])}</td><td data-label="Registered on">{E(COMPANY["pan"]["registered_on"])}</td></tr>
+          <tr><th scope="row">Udyam (MSME) – Micro</th><td class="mono" data-label="Number">UDYAM-BR-26-0136033</td><td data-label="Registered on">10/07/2024</td></tr>
+          <tr><th scope="row">Firm Registration – Bihar</th><td class="mono" data-label="Number">F2600000083<small>Register No. F000233/2026 · Indian Partnership Act, 1932</small></td><td data-label="Registered on">21/04/2026</td></tr>
         </tbody>
       </table>
     </div>
@@ -856,8 +901,8 @@ def certifications():
 </section>
 {cta("Check the credentials for your scope.", "Discuss your requirements", "contact.html")}"""
     page("certifications.html", "Licences & Registrations",
-         "Chemotech International licences and registrations: Delhi and Bihar electrical contractor licences, BCD Bihar Class 3, Haryana Engineering Works Portal, GST, PAN, Udyam MSME and firm registration.",
-         body)
+         "Chemotech International licences and registrations: Delhi and Bihar electrical contractor licences, BCD Bihar Class 3, Haryana Works Portal, GST, PAN and Udyam MSME.",
+         body, seo_title="Electrical Contractor Licences & Registrations | Chemotech International")
 
 
 # --------------------------------------------------------------------------
@@ -886,16 +931,12 @@ def field(id_, label, kind="text", required=False, opt=False, attrs="", msg="", 
 def contact():
     body = f"""
 {page_hero("Contact", "Talk to our engineers", "Discuss your project with our team in Patna or Delhi. Share your site, scope and priorities so we can help you select the right approach.", "Contact us")}
-<nav class="section-nav wrap" aria-label="Contact options"><a href="#enquiry">Write an enquiry</a><a href="#office-patna">Patna office</a><a href="#office-delhi">Delhi office</a></nav>
+<nav class="section-nav wrap" aria-label="Contact options"><a href="#phone-email">Phone &amp; email</a><a href="#office-patna">Patna office</a><a href="#office-delhi">Delhi office</a><a href="#enquiry">Write an enquiry</a></nav>
 
 <section class="section">
   <div class="wrap">
+    {shared_contacts()}
     {office_cards()}
-    <div class="btn-row mt-md">
-      <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Pratiksha+Bhawan+Maurya+Vihar+Colony+Transport+Nagar+Patna+800026" target="_blank" rel="noopener">Patna office on map {ARROW}</a>
-      <span aria-hidden="true" class="muted">·</span>
-      <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Inderprastha+Colony+Burari+Delhi+110084" target="_blank" rel="noopener">Delhi office on map {ARROW}</a>
-    </div>
   </div>
 </section>
 
@@ -939,8 +980,8 @@ def contact():
   </div>
 </section>"""
     page("contact.html", "Contact",
-         f"Contact Chemotech International: head office in Patna, Bihar and branch office in Burari, Delhi. Phone +91 98999 82418, {INBOX}.",
-         body)
+         "Contact Chemotech International: head office in Transport Nagar, Patna and branch office in Burari, North Delhi. Call +91 98999 82418, WhatsApp or email us.",
+         body, seo_title="Contact Chemotech International | Patna & Delhi Offices")
 
 
 def quote():
@@ -1033,9 +1074,36 @@ def quote():
   </div>
 </section>"""
     page("quote.html", "Request Quote",
-         "Request a quotation from Chemotech International for panels, transformers, DG sets, UPS, VFD, PLC, SCADA, water treatment plants, hygiene stations, pre-fab structures, networking and CCTV.",
-         body)
+         "Request a quotation from Chemotech International for panels, transformers, DG sets, UPS, VFD, PLC, SCADA, water treatment plants, pre-fab structures, networking and CCTV.",
+         body, seo_title="Request a Quote | Chemotech International")
 
 
-home(); about(); solutions(); products(); projects(); certifications(); contact(); quote()
+def not_found():
+    body = f"""
+<section class="page-hero on-navy">
+  <div class="wrap">
+    <span class="tag">Page not found</span>
+    <h1>We couldn’t find that page.</h1>
+    <p>The link may be old or mistyped. Choose where you’d like to go next, or call <a href="tel:+919899982418">+91 98999 82418</a>.</p>
+    <div class="btn-row mt-md">
+      <a class="btn btn--green" href="index.html">Go to the home page {ARROW}</a>
+      <a class="btn btn--line-light" href="products.html">Browse products</a>
+      <a class="btn btn--line-light" href="contact.html">Contact us</a>
+    </div>
+  </div>
+  <div class="page-hero__rule"></div>
+</section>"""
+    page("404.html", "Page not found", "The page you were looking for could not be found. Visit Chemotech International's home page, product catalogue or contact page.", body, noindex=True)
+
+
+SITEMAP_PAGES = ["index.html", "about.html", "solutions.html", "products.html", "projects.html", "certifications.html", "contact.html", "quote.html"]
+
+
+def seo_files():
+    urls = "".join(f"<url><loc>{SITE_URL}{'' if name == 'index.html' else name}</loc></url>" for name in SITEMAP_PAGES)
+    Path(OUT, "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>\n", encoding="utf-8", newline="\n")
+    Path(OUT, "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8", newline="\n")
+
+
+home(); about(); solutions(); products(); projects(); certifications(); contact(); quote(); not_found(); seo_files()
 print(f"built: {N_PRODUCTS} products, {N_VARIANTS} variants, {N_MAKES} makes, {len(SOLUTIONS)} solution photos")

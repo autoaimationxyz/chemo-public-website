@@ -1,5 +1,0 @@
-/* Handover fixes; approved visual layout and content are retained. */
-.tag,.eyebrow{text-transform:none;letter-spacing:normal}
-.filter-row,.cat-chips,.filters .chips{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
-.form-status button{margin-top:12px;min-height:44px}
-@media(max-width:640px){body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}body.menu-open .contact-actions{display:none}}
