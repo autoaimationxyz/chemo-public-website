@@ -27,8 +27,8 @@
 .contact-actions a:hover { background: #064b43; color: #fff; }
 .contact-actions a:focus-visible { outline: 3px solid #00008b; outline-offset: 3px; }
 .contact-actions .contact-actions__call { display: none; background: #00008b; }
-body { padding-bottom: 92px; }
-body.has-tray { padding-bottom: 188px; }
+body { padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+body.has-tray { padding-bottom: calc(188px + env(safe-area-inset-bottom, 0px)); }
 body.has-tray .contact-actions { bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 640px) {
   .contact-actions { left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
@@ -36,3 +36,5 @@ body.has-tray .contact-actions { bottom: calc(108px + env(safe-area-inset-bottom
   .contact-actions .contact-actions__call { display: inline-flex; }
 }
 @media print { .contact-actions { display: none; } body, body.has-tray { padding-bottom: 0; } }
+
+.menu-open .contact-actions{display:none}

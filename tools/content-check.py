@@ -31,7 +31,8 @@ assert company['profile_revision']=='2026-11-12' and len(company['sources'])==1
 assert 'Satya Sai Construction Works' in company['clients']
 assert 'KSB' in company['partners'] and 'Phoenix Contact' in company['partners']
 assert 'Vigilance Technology & Services' not in company['partners']
-assert company['bank_details']=='INCLUDE', 'This approved build includes the profile banking details.'
+assert company['bank_details']=='NAMES_ONLY', 'Bank names only: account numbers and IFSC codes stay off the public site (owner decision 6 Dec 2026).'
+for bank in company['banking_audit']['banks']: assert set(bank)=={'name'}, 'Only bank names may be stored in public files'
 assert set(company['profile_pages'])=={str(n) for n in range(1,24)}
 assert company['pan']['number'] in company['profile_pages']['3']
 assert company['pan']['registered_on'] in company['profile_pages']['4']
@@ -63,6 +64,9 @@ for relative,expected in design['assets'].items():
     data=(ROOT/relative).read_bytes()
     if Path(relative).suffix in ['.css','.js','.svg','.md','.html']: data=data.replace(b"\r\n",b"\n")
     assert hashlib.sha256(data).hexdigest()==expected,f'Approved design asset changed: {relative}'
+for path in (ROOT/'assets').rglob('*'):
+    if path.is_file() and path.suffix not in ['.md']:
+        assert path.relative_to(ROOT).as_posix() in design['assets'],f'Unapproved asset (add it to design-baseline.json): {path.relative_to(ROOT).as_posix()}'
 about_text=norm(html.unescape(re.sub(r'<[^>]+>',' ',(ROOT/'about.html').read_text(encoding='utf-8'))))
 solutions_text=norm(html.unescape(re.sub(r'<[^>]+>',' ',(ROOT/'solutions.html').read_text(encoding='utf-8'))))
 copy=company['approved_content']
@@ -75,7 +79,9 @@ for text in [row[1] for row in copy['how_we_work']]+copy['execution_steps']+copy
 assert norm(company['pan']['number']) in about_text
 assert norm(company['pan']['note']) in about_text
 for bank in company['banking_audit']['banks']:
-    for value in bank.values(): assert norm(value) in about_text, 'Missing banking detail on About'
+    assert norm(bank['name']) in about_text, 'Missing bank name on About'
+assert norm(company['banking_audit']['public_note']) in about_text
+assert not re.search(r'IFSC|A/c\s*No',(ROOT/'about.html').read_text(encoding='utf-8')), 'Bank account details must not be published'
 assert norm(company['banking_audit']['auditor']) in about_text
 registrations=(ROOT/'certifications.html').read_text(encoding='utf-8')
 assert company['pan']['number'] in registrations and company['pan']['registered_on'] in registrations
@@ -87,18 +93,25 @@ for path in pages:
     assert not re.search(r'\bSECTION\s+0|INSIDE THIS PROFILE|profile-index|profile-transcript|09\s*·\s*OUR SOLUTIONS',html.unescape(text),re.I),f'PDF page structure appears in {path.name}'
     assert not spaced_letters.search(html.unescape(text)),f'Literal letter spacing remains in {path.name}'
     assert not re.search(r'332|50\+|Bonex|\bRecon\b',text),path
-    for href in re.findall(r'(?:href|src)="([^"]+)"',text):
+    for href in re.findall(r'(?:href|src|srcset)="([^"]+)"',text):
         if href.startswith(('http:','https:','mailto:','tel:','#','data:')): continue
         file=href.split('#')[0].split('?')[0]
         if file: assert (ROOT/file).is_file(),(path.name,href)
     if path.name!='company-profile.html':
         assert text.count('<h1>')==1,path
         assert 'rel="canonical"' in text and 'application/ld+json' in text,path
+        assert re.search(r'<meta name="description" content="[^"]{50,170}">',text),f'Description missing or wrong length: {path.name}'
+        assert re.search(r'<meta property="og:image" content="https://[^"]+og-share\.jpg">',text),f'Share image missing: {path.name}'
+        title=re.search(r'<title>([^<]+)</title>',text)[1]
+        assert 10<=len(html.unescape(title))<=90,f'Title length: {path.name}'
+        for tag in re.findall(r'<img\b[^>]*>',text):
+            assert ' alt="' in tag and ' width="' in tag and ' height="' in tag,f'Image needs alt, width and height in {path.name}'
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>',text,re.S):json.loads(block)
+assert (ROOT/'404.html').is_file() and 'noindex' in (ROOT/'404.html').read_text(encoding='utf-8')
 # Regenerate elsewhere and compare all generated HTML byte-for-byte.
 with tempfile.TemporaryDirectory() as tmp:
     subprocess.run([sys.executable,str(ROOT/'tools/build.py'),tmp],check=True)
-    for path in pages: assert path.read_bytes()==(Path(tmp)/path.name).read_bytes(),f'Stale generated page: {path.name}'
+    for path in pages+[ROOT/'sitemap.xml',ROOT/'robots.txt']: assert path.read_bytes()==(Path(tmp)/path.name).read_bytes(),f'Stale generated file: {path.name}'
 print('PASS: 56 family scopes/makes, 36 solution captions, company/project evidence, local links, SEO and reproducible HTML.')
 if private_file.is_file():
     print(f'Private-pattern check: PASSED ({len(private_patterns)} patterns)')

@@ -15,6 +15,7 @@
     };
     var closeMenu = function (restoreFocus) {
       nav.classList.remove('is-open');
+      document.body.classList.remove('menu-open');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Open menu');
       if (restoreFocus) toggle.focus();
@@ -25,6 +26,7 @@
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", String(open));
+      document.body.classList.toggle('menu-open',open);
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       if (open) fitMenu();
     });
@@ -242,7 +244,8 @@
       event.preventDefault();
       var message = prepareMessage();
       if (!message) return;
-      showStatus('Your email draft is ready.', 'Your email app should open. Press send there, or use the copy option to paste the enquiry into your own email service.');
+      showStatus('Your email draft is ready — it has not been sent.', 'Your email app should open. Press send there. If nothing opens, use Copy message below and email '+message.recipient+'.');
+      var fallback=document.createElement('button');fallback.type='button';fallback.className='btn btn-outline';fallback.textContent='Copy email address';fallback.addEventListener('click',async function(){try{await navigator.clipboard.writeText(message.recipient);fallback.textContent='Email address copied';}catch{window.prompt('Copy this email address',message.recipient);}});if(status)status.appendChild(fallback);
       window.location.href = message.href;
     });
 

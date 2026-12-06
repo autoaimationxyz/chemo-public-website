@@ -7,7 +7,7 @@
 | Page | Added or corrected content | Profile pages |
 | --- | --- | --- |
 | About — company information | PAN No. and common-for-all-offices note | 3 |
-| About — Banking & Audit | Both bank names/branches, account numbers, IFSCs and the auditor; styled with the existing company-facts block | 3 |
+| About — Banking & Audit | Both bank names/branches and the auditor; account numbers and IFSCs withheld ("account details on request", owner decision 6 Dec 2026); styled with the existing company-facts block | 3 |
 | About — approach | Full five company-background paragraphs replace shortened paraphrases inside the original two-column section | 7 |
 | About — mission | Exact introduction and all five commitments replace the abbreviated sentence | 6 |
 | About — values | Add the values introduction; normalize the Passion apostrophe to the source wording; keep all six existing values/cards | 6 |

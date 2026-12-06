@@ -538,3 +538,80 @@ summary { cursor:pointer; padding:18px 0; font-size:1rem; font-weight:600; color
 .selection-notice { font-size:1rem; line-height:1.7; margin-bottom:16px; color:var(--purple); }
 .selection-notice:empty { display:none; }
 .quote-catalogue-link { margin-bottom:24px; }
+
+/* ==========================================================================
+   6 Dec 2026 audit fixes (merged from handover.css; same look and colours)
+   ========================================================================== */
+.tag,.eyebrow { text-transform:none; letter-spacing:normal; }
+.form-status button { margin-top:12px; min-height:44px; }
+@media(max-width:640px) { body { padding-bottom:calc(92px + env(safe-area-inset-bottom,0px)); } body.menu-open .contact-actions { display:none; } }
+
+/* Images wrapped in <picture> for WebP keep their original layout */
+picture { display:contents; }
+.delivery-visual img { width:100%; height:100%; object-fit:cover; }
+
+/* Trimmed header logo (wordmark only, 600x51) */
+.brand { flex-basis:300px; }
+.brand img { width:100%; height:auto; max-width:280px; }
+@media(max-width:600px) { .brand { flex-basis:240px; } }
+.footer-brand .logo-tile img { width:100%; height:auto; }
+
+/* One heading style site-wide: light navy */
+.catalogue-hero h1,.solution-section h2,.split h2,.cat-intro h2,.office h2,.contact-shared h2 { font-weight:400; color:var(--navy); }
+.catalogue-hero h1 { letter-spacing:-.02em; }
+
+/* Contact: one shared phone & email block, then the two offices */
+.contact-shared { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr); gap:24px 32px; padding:26px; margin-bottom:16px; border:1px solid var(--line); border-top:4px solid var(--purple); border-radius:8px; background:white; scroll-margin-top:100px; }
+.contact-shared__intro { display:grid; gap:10px; align-content:start; }
+.contact-shared__intro h2 { font-size:var(--fs-xl); }
+.contact-shared__intro p { color:var(--muted); }
+.contact-shared__group h3 { font-size:.875rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:500; margin-bottom:8px; }
+.contact-shared .contact-methods { display:grid; gap:6px; }
+.contact-shared .contact-methods a { font-weight:500; color:var(--navy); text-decoration:none; overflow-wrap:anywhere; }
+.contact-shared .contact-methods a[href^="tel:"] { font-size:1.125rem; }
+.contact-shared .contact-methods a:hover { text-decoration:underline; }
+.office .text-link { justify-self:start; }
+@media(max-width:900px) { .contact-shared { grid-template-columns:minmax(0,1fr) minmax(0,1fr); } .contact-shared__intro { grid-column:1 / -1; } }
+@media(max-width:560px) { .contact-shared { grid-template-columns:minmax(0,1fr); padding:22px; } }
+
+/* Home: four featured systems in a 2x2 grid with larger photos */
+.home-featured-grid .feature-card__image { min-height:260px; }
+.home-featured-grid .feature-card__image img { padding:8px; }
+
+/* Licences & registrations table becomes stacked cards on phones */
+@media(max-width:640px) {
+ .table-wrap { overflow:visible; border-top:0; }
+ .data,.data tbody,.data tr,.data th,.data td { display:block; width:100%; min-width:0; }
+ .data td small { white-space:normal; overflow-wrap:anywhere; font-family:inherit; }
+ .data thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+ .data tr { border:1px solid var(--line); border-top:3px solid var(--navy); border-radius:8px; margin-bottom:12px; overflow:hidden; background:white; }
+ .data tbody th { width:100%; padding:12px 16px; border-bottom:1px solid var(--line); }
+ .data td { padding:10px 16px; border-bottom:0; overflow-wrap:anywhere; }
+ .data td::before { content:attr(data-label); display:block; font-size:.8125rem; letter-spacing:.04em; color:var(--muted); font-weight:400; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; letter-spacing:.02em; }
+}
+
+/* Phones: product categories wrap instead of hiding off-screen */
+@media(max-width:899px) {
+ .chips-row { flex-wrap:wrap; overflow:visible; gap:6px; }
+ .chips-row .chip { min-height:36px; padding:4px 10px; font-size:.8125rem; gap:6px; }
+}
+
+/* Phones: compact product cards (image beside text) */
+@media(max-width:600px) {
+ .pcard__open { display:grid; grid-template-columns:104px minmax(0,1fr); align-items:start; }
+ .pcard__media { aspect-ratio:1; inline-size:auto; margin:14px 0 14px 14px; }
+ .pcard__media img { padding:6px; }
+ .pcard__media .count-badge,.pcard__media .illustration-caption,.pcard__media .equipment-no { display:none; }
+ .pcard__body { padding:14px 14px 12px 16px; gap:6px; }
+ .pcard__meta span:last-child { display:none; }
+ .pcard h3 { font-size:1.25rem; }
+ .pcard p { line-height:1.6; }
+ .pcard__foot { padding:0 14px 14px; }
+ .pcard__foot .add-btn { width:100%; min-height:44px; }
+}
+
+/* Phones: smaller hero illustration so proof points appear sooner */
+@media(max-width:600px) {
+ .hero .system-experience { display:none; }
+ .hero .wrap { min-height:0; }
+}
